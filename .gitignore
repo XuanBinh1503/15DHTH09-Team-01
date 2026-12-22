@@ -1,0 +1,29 @@
+# Python & Virtual Environments
+.venv/
+venv/
+ENV/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Raw datasets & large binary caches (course rule)
+04_BaoCaoCuoiKi/SourceCode/data/raw/
+04_BaoCaoCuoiKi/SourceCode/data/*.npz
+
+# Office temporary lock files
+~$*
+*.tmp
+
+# IDE & OS junk
+.vscode/
+.idea/
+.agent
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+*.swp
+*.swo
+*.log
+scratch/

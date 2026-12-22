@@ -1,0 +1,689 @@
+{
+  "random_state": 13,
+  "n_rows_raw": 3032,
+  "n_cols_raw": 12,
+  "duplicates_count": 32,
+  "n_rows_after_dedup": 3000,
+  "n_rows_final": 3000,
+  "missing_after_dedup": {
+    "ScheduledDay": 140,
+    "Neighbourhood": 144,
+    "SMS_received": 225
+  },
+  "weird_schol_val": 8.905528340735298,
+  "handcap_counts": {
+    "0": 2953,
+    "1": 43,
+    "2": 4
+  },
+  "wd_min": 0,
+  "wd_max": 133,
+  "wd_same_day": 989,
+  "audit_rows": [
+    {
+      "col": "AppointmentID",
+      "dtype": "int64",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "nunique": 3000,
+      "min": 5226182.0,
+      "max": 5790447.0,
+      "mean": 5673795.56,
+      "median": 5679686.0,
+      "std": 73962.1
+    },
+    {
+      "col": "Gender",
+      "dtype": "str",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "nunique": 2,
+      "min": null,
+      "max": null,
+      "mean": null,
+      "median": null,
+      "std": null
+    },
+    {
+      "col": "ScheduledDay",
+      "dtype": "str",
+      "missing": 140,
+      "missing_pct": 4.62,
+      "nunique": 2849,
+      "min": null,
+      "max": null,
+      "mean": null,
+      "median": null,
+      "std": null
+    },
+    {
+      "col": "AppointmentDay",
+      "dtype": "str",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "nunique": 26,
+      "min": null,
+      "max": null,
+      "mean": null,
+      "median": null,
+      "std": null
+    },
+    {
+      "col": "Age",
+      "dtype": "int64",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "nunique": 95,
+      "min": 0.0,
+      "max": 99.0,
+      "mean": 36.68,
+      "median": 37.0,
+      "std": 23.21
+    },
+    {
+      "col": "Neighbourhood",
+      "dtype": "str",
+      "missing": 146,
+      "missing_pct": 4.82,
+      "nunique": 79,
+      "min": null,
+      "max": null,
+      "mean": null,
+      "median": null,
+      "std": null
+    },
+    {
+      "col": "Scholarship",
+      "dtype": "float64",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "nunique": 3,
+      "min": 0.0,
+      "max": 8.905528,
+      "mean": 0.1,
+      "median": 0.0,
+      "std": 0.33
+    },
+    {
+      "col": "Hipertension",
+      "dtype": "int64",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "nunique": 2,
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.19,
+      "median": 0.0,
+      "std": 0.4
+    },
+    {
+      "col": "Diabetes",
+      "dtype": "int64",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "nunique": 2,
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.08,
+      "median": 0.0,
+      "std": 0.26
+    },
+    {
+      "col": "Handcap",
+      "dtype": "int64",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "nunique": 3,
+      "min": 0.0,
+      "max": 2.0,
+      "mean": 0.02,
+      "median": 0.0,
+      "std": 0.14
+    },
+    {
+      "col": "SMS_received",
+      "dtype": "float64",
+      "missing": 228,
+      "missing_pct": 7.52,
+      "nunique": 2,
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.32,
+      "median": 0.0,
+      "std": 0.47
+    },
+    {
+      "col": "nhan",
+      "dtype": "str",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "nunique": 2,
+      "min": null,
+      "max": null,
+      "mean": null,
+      "median": null,
+      "std": null
+    }
+  ],
+  "outlier_rows": [
+    {
+      "col": "AppointmentID",
+      "q1": 5639403.75,
+      "q3": 5726847.5,
+      "iqr": 87443.75,
+      "out_iqr": 94,
+      "out_z": 63,
+      "compare": "Khác biệt"
+    },
+    {
+      "col": "Age",
+      "q1": 17.0,
+      "q3": 55.0,
+      "iqr": 38.0,
+      "out_iqr": 0,
+      "out_z": 0,
+      "compare": "Cùng kết luận"
+    },
+    {
+      "col": "Scholarship",
+      "q1": 0.0,
+      "q3": 0.0,
+      "iqr": 0.0,
+      "out_iqr": 288,
+      "out_z": 1,
+      "compare": "Khác biệt"
+    },
+    {
+      "col": "Handcap",
+      "q1": 0.0,
+      "q3": 0.0,
+      "iqr": 0.0,
+      "out_iqr": 47,
+      "out_z": 47,
+      "compare": "Cùng kết luận"
+    }
+  ],
+  "strong_corr_rows": [
+    {
+      "col1": "AppointmentID",
+      "col2": "ScheduledTimestamp",
+      "corr": 0.9985
+    },
+    {
+      "col1": "AppointmentID",
+      "col2": "WaitingDays",
+      "corr": -0.7898
+    },
+    {
+      "col1": "WaitingDays",
+      "col2": "ScheduledTimestamp",
+      "corr": -0.7875
+    },
+    {
+      "col1": "Age",
+      "col2": "Hipertension",
+      "corr": 0.5166
+    }
+  ],
+  "eda_stats": {
+    "age_mean": 36.72,
+    "age_median": 37.0,
+    "age_no_med": 38.0,
+    "age_yes_med": 32.0,
+    "nhan_no": 2397,
+    "nhan_yes": 603,
+    "nhan_no_pct": 79.9,
+    "nhan_yes_pct": 20.1,
+    "sms0_yes_pct": 16.31,
+    "sms1_yes_pct": 27.59,
+    "baseline_all_yes_f1": 0.3347
+  },
+  "reg_results": [
+    {
+      "model": "Linear Regression",
+      "mse": 165848179.84309733,
+      "rmse": 12878.205614257653,
+      "mae": 5320.18371128459,
+      "r2": 0.9703639324725177,
+      "cv_r2_mean": 0.9390026804229983,
+      "cv_r2_std": 0.03702651045664323,
+      "lasso_zeros": null,
+      "train_time": 0.0015994000004866393
+    },
+    {
+      "model": "Ridge (alpha=0.1)",
+      "mse": 165845469.1862631,
+      "rmse": 12878.100371804187,
+      "mae": 5319.860379235661,
+      "r2": 0.9703644168505137,
+      "cv_r2_mean": 0.9390026373125971,
+      "cv_r2_std": 0.03702742665554291,
+      "lasso_zeros": null,
+      "train_time": 0.0014995000001363223
+    },
+    {
+      "model": "Ridge (alpha=1.0)",
+      "mse": 165823197.94665864,
+      "rmse": 12877.235648486776,
+      "mae": 5317.277518361635,
+      "r2": 0.9703683965864472,
+      "cv_r2_mean": 0.9390016518107205,
+      "cv_r2_std": 0.037035667126671425,
+      "lasso_zeros": null,
+      "train_time": 0.004683799999838811
+    },
+    {
+      "model": "Ridge (alpha=10.0)",
+      "mse": 165803563.4227174,
+      "rmse": 12876.473252514346,
+      "mae": 5310.629956864524,
+      "r2": 0.9703719051572253,
+      "cv_r2_mean": 0.938935188063341,
+      "cv_r2_std": 0.037117469068873275,
+      "lasso_zeros": null,
+      "train_time": 0.006606400000237045
+    },
+    {
+      "model": "Ridge (alpha=100.0)",
+      "mse": 180354361.83413345,
+      "rmse": 13429.607657490722,
+      "mae": 6570.823386894722,
+      "r2": 0.9677717654106964,
+      "cv_r2_mean": 0.9344476674745936,
+      "cv_r2_std": 0.037833705264012744,
+      "lasso_zeros": null,
+      "train_time": 0.06689809999988938
+    },
+    {
+      "model": "Ridge (alpha=1000.0)",
+      "mse": 562129782.4104913,
+      "rmse": 23709.276294532723,
+      "mae": 18657.36578844093,
+      "r2": 0.8995508047993834,
+      "cv_r2_mean": 0.8445529681758192,
+      "cv_r2_std": 0.037932391027605976,
+      "lasso_zeros": null,
+      "train_time": 0.0020643999996536877
+    },
+    {
+      "model": "Lasso (alpha=0.1)",
+      "mse": 165847588.9336414,
+      "rmse": 12878.182672009332,
+      "mae": 5320.104553908586,
+      "r2": 0.9703640380644667,
+      "cv_r2_mean": 0.9390028000619448,
+      "cv_r2_std": 0.03702656167754179,
+      "lasso_zeros": 0,
+      "train_time": 0.004102900000361842
+    },
+    {
+      "model": "Lasso (alpha=1.0)",
+      "mse": 165842286.250619,
+      "rmse": 12877.97679181862,
+      "mae": 5319.39219092628,
+      "r2": 0.970364985621879,
+      "cv_r2_mean": 0.9390038740286837,
+      "cv_r2_std": 0.0370270353064838,
+      "lasso_zeros": 0,
+      "train_time": 0.002802999999403255
+    },
+    {
+      "model": "Lasso (alpha=10.0)",
+      "mse": 165791022.9625127,
+      "rmse": 12875.986290863808,
+      "mae": 5312.6144088370975,
+      "r2": 0.9703741460616826,
+      "cv_r2_mean": 0.9390143260318335,
+      "cv_r2_std": 0.03703172561783951,
+      "lasso_zeros": 0,
+      "train_time": 0.0018153000000893371
+    },
+    {
+      "model": "Lasso (alpha=100.0)",
+      "mse": 165555469.667338,
+      "rmse": 12866.836039498523,
+      "mae": 5283.485984236421,
+      "r2": 0.9704162380120961,
+      "cv_r2_mean": 0.9390826280195286,
+      "cv_r2_std": 0.037065554482306404,
+      "lasso_zeros": 3,
+      "train_time": 0.0033467000002929126
+    },
+    {
+      "model": "Lasso (alpha=1000.0)",
+      "mse": 166169270.90412644,
+      "rmse": 12890.666038034125,
+      "mae": 5278.596746661536,
+      "r2": 0.9703065554402456,
+      "cv_r2_mean": 0.9389234096676375,
+      "cv_r2_std": 0.0371978595954377,
+      "lasso_zeros": 7,
+      "train_time": 0.00603529999989405
+    }
+  ],
+  "reg_coefs": {
+    "Linear Regression": {
+      "Gender": 653.43,
+      "Age": 5.25,
+      "Scholarship": -96.86,
+      "Hipertension": 361.62,
+      "Diabetes": 226.87,
+      "Handcap": 19.11,
+      "SMS_received": -838.91,
+      "WaitingDays": 73.04,
+      "ScheduledTimestamp": 71321.22
+    },
+    "Ridge (alpha=100.0)": {
+      "Gender": 780.46,
+      "Age": 33.86,
+      "Scholarship": -66.95,
+      "Hipertension": 228.6,
+      "Diabetes": 357.11,
+      "Handcap": 29.17,
+      "SMS_received": -603.23,
+      "WaitingDays": -4940.05,
+      "ScheduledTimestamp": 64745.55
+    },
+    "Ridge (alpha=1000.0)": {
+      "Gender": 1086.89,
+      "Age": -338.2,
+      "Scholarship": 139.0,
+      "Hipertension": 198.24,
+      "Diabetes": 784.07,
+      "Handcap": 45.42,
+      "SMS_received": -1512.18,
+      "WaitingDays": -16447.65,
+      "ScheduledTimestamp": 41059.05
+    },
+    "Lasso (alpha=100.0)": {
+      "Gender": 566.55,
+      "Age": 0.0,
+      "Scholarship": -5.11,
+      "Hipertension": 292.04,
+      "Diabetes": 158.29,
+      "Handcap": 0.0,
+      "SMS_received": -751.8,
+      "WaitingDays": -0.0,
+      "ScheduledTimestamp": 71191.13
+    },
+    "Lasso (alpha=1000.0)": {
+      "Gender": 0.0,
+      "Age": 0.0,
+      "Scholarship": -0.0,
+      "Hipertension": 0.0,
+      "Diabetes": 0.0,
+      "Handcap": 0.0,
+      "SMS_received": -58.81,
+      "WaitingDays": -0.0,
+      "ScheduledTimestamp": 70497.33
+    }
+  },
+  "residual_check": {
+    "n_miss_sd_test": 24,
+    "miss_mae": 52151.64,
+    "miss_rmse": 60930.45,
+    "miss_max": 117561.32,
+    "pres_mae": 3368.87,
+    "pres_rmse": 4250.91,
+    "pres_max": 13049.63
+  },
+  "clf_results": [
+    {
+      "model": "Logistic Regression",
+      "cv_f1_mean": 0.3938113218711957,
+      "cv_f1_std": 0.03903092579057063,
+      "cv_prec_mean": 0.30431842219033284,
+      "cv_rec_mean": 0.5581615120274914,
+      "cv_acc_mean": 0.6541666666666666,
+      "cv_auc_mean": 0.6390960971829914,
+      "cv_time": 0.4310986000000412,
+      "train_time": 0.05361460000040097
+    },
+    {
+      "model": "Random Forest (mặc định)",
+      "cv_f1_mean": 0.2995621749596057,
+      "cv_f1_std": 0.034961419019566474,
+      "cv_prec_mean": 0.27993297908742737,
+      "cv_rec_mean": 0.3236039518900343,
+      "cv_acc_mean": 0.6966666666666667,
+      "cv_auc_mean": 0.6490058345840941,
+      "cv_time": 4.678453999999874,
+      "train_time": 1.21042800000032
+    },
+    {
+      "model": "Random Forest (max_depth=1)",
+      "cv_f1_mean": 0.41820927710650757,
+      "cv_f1_std": 0.018589380465705938,
+      "cv_prec_mean": 0.2820555841673468,
+      "cv_rec_mean": 0.8133161512027491,
+      "cv_acc_mean": 0.5458333333333334,
+      "cv_auc_mean": 0.6784394941666835,
+      "cv_time": 1.1766672000003382,
+      "train_time": 0.1806957999997394
+    }
+  ],
+  "cm_details": {
+    "Logistic Regression": {
+      "tn": 305,
+      "fp": 174,
+      "fn": 56,
+      "tp": 65,
+      "precision": 0.2719665271966527,
+      "recall": 0.5371900826446281,
+      "f1": 0.3611111111111111,
+      "accuracy": 0.6166666666666667,
+      "roc_auc": 0.6111216549629911
+    },
+    "Random Forest (mặc định)": {
+      "tn": 378,
+      "fp": 101,
+      "fn": 77,
+      "tp": 44,
+      "precision": 0.30344827586206896,
+      "recall": 0.36363636363636365,
+      "f1": 0.3308270676691729,
+      "accuracy": 0.7033333333333334,
+      "roc_auc": 0.6583964526648147
+    },
+    "Random Forest (max_depth=1)": {
+      "tn": 227,
+      "fp": 252,
+      "fn": 21,
+      "tp": 100,
+      "precision": 0.2840909090909091,
+      "recall": 0.8264462809917356,
+      "f1": 0.42283298097251587,
+      "accuracy": 0.545,
+      "roc_auc": 0.6630980520712919
+    }
+  },
+  "best_depth": 1,
+  "vc_rows": [
+    {
+      "max_depth": 1,
+      "train_mean": 0.4401,
+      "train_std": 0.0058,
+      "cv_mean": 0.4182,
+      "cv_std": 0.0186,
+      "gap": 0.0219
+    },
+    {
+      "max_depth": 2,
+      "train_mean": 0.4471,
+      "train_std": 0.003,
+      "cv_mean": 0.4148,
+      "cv_std": 0.0186,
+      "gap": 0.0323
+    },
+    {
+      "max_depth": 3,
+      "train_mean": 0.4526,
+      "train_std": 0.0034,
+      "cv_mean": 0.416,
+      "cv_std": 0.0193,
+      "gap": 0.0366
+    },
+    {
+      "max_depth": 4,
+      "train_mean": 0.4666,
+      "train_std": 0.008,
+      "cv_mean": 0.4134,
+      "cv_std": 0.017,
+      "gap": 0.0532
+    },
+    {
+      "max_depth": 6,
+      "train_mean": 0.4861,
+      "train_std": 0.0089,
+      "cv_mean": 0.4149,
+      "cv_std": 0.0154,
+      "gap": 0.0712
+    },
+    {
+      "max_depth": 8,
+      "train_mean": 0.5104,
+      "train_std": 0.0107,
+      "cv_mean": 0.4127,
+      "cv_std": 0.0181,
+      "gap": 0.0977
+    },
+    {
+      "max_depth": 10,
+      "train_mean": 0.541,
+      "train_std": 0.0153,
+      "cv_mean": 0.409,
+      "cv_std": 0.0107,
+      "gap": 0.132
+    },
+    {
+      "max_depth": 15,
+      "train_mean": 0.6295,
+      "train_std": 0.0123,
+      "cv_mean": 0.3991,
+      "cv_std": 0.0297,
+      "gap": 0.2304
+    },
+    {
+      "max_depth": 20,
+      "train_mean": 0.7273,
+      "train_std": 0.0124,
+      "cv_mean": 0.3622,
+      "cv_std": 0.0285,
+      "gap": 0.3651
+    }
+  ],
+  "summary_rows": [
+    {
+      "model": "Linear Regression",
+      "type": "Hồi quy",
+      "metric": "R²",
+      "score_main": 0.9704,
+      "cv_std": 0.037,
+      "train_time": 0.0016
+    },
+    {
+      "model": "Ridge (alpha=0.1)",
+      "type": "Hồi quy",
+      "metric": "R²",
+      "score_main": 0.9704,
+      "cv_std": 0.037,
+      "train_time": 0.0015
+    },
+    {
+      "model": "Ridge (alpha=1.0)",
+      "type": "Hồi quy",
+      "metric": "R²",
+      "score_main": 0.9704,
+      "cv_std": 0.037,
+      "train_time": 0.0047
+    },
+    {
+      "model": "Ridge (alpha=10.0)",
+      "type": "Hồi quy",
+      "metric": "R²",
+      "score_main": 0.9704,
+      "cv_std": 0.0371,
+      "train_time": 0.0066
+    },
+    {
+      "model": "Ridge (alpha=100.0)",
+      "type": "Hồi quy",
+      "metric": "R²",
+      "score_main": 0.9678,
+      "cv_std": 0.0378,
+      "train_time": 0.0669
+    },
+    {
+      "model": "Ridge (alpha=1000.0)",
+      "type": "Hồi quy",
+      "metric": "R²",
+      "score_main": 0.8996,
+      "cv_std": 0.0379,
+      "train_time": 0.0021
+    },
+    {
+      "model": "Lasso (alpha=0.1)",
+      "type": "Hồi quy",
+      "metric": "R²",
+      "score_main": 0.9704,
+      "cv_std": 0.037,
+      "train_time": 0.0041
+    },
+    {
+      "model": "Lasso (alpha=1.0)",
+      "type": "Hồi quy",
+      "metric": "R²",
+      "score_main": 0.9704,
+      "cv_std": 0.037,
+      "train_time": 0.0028
+    },
+    {
+      "model": "Lasso (alpha=10.0)",
+      "type": "Hồi quy",
+      "metric": "R²",
+      "score_main": 0.9704,
+      "cv_std": 0.037,
+      "train_time": 0.0018
+    },
+    {
+      "model": "Lasso (alpha=100.0)",
+      "type": "Hồi quy",
+      "metric": "R²",
+      "score_main": 0.9704,
+      "cv_std": 0.0371,
+      "train_time": 0.0033
+    },
+    {
+      "model": "Lasso (alpha=1000.0)",
+      "type": "Hồi quy",
+      "metric": "R²",
+      "score_main": 0.9703,
+      "cv_std": 0.0372,
+      "train_time": 0.006
+    },
+    {
+      "model": "Logistic Regression",
+      "type": "Phân lớp",
+      "metric": "F1 (Yes)",
+      "score_main": 0.3938,
+      "cv_std": 0.039,
+      "train_time": 0.0536
+    },
+    {
+      "model": "Random Forest (mặc định)",
+      "type": "Phân lớp",
+      "metric": "F1 (Yes)",
+      "score_main": 0.2996,
+      "cv_std": 0.035,
+      "train_time": 1.2104
+    },
+    {
+      "model": "Random Forest (max_depth=1)",
+      "type": "Phân lớp",
+      "metric": "F1 (Yes)",
+      "score_main": 0.4182,
+      "cv_std": 0.0186,
+      "train_time": 0.1807
+    }
+  ]
+}

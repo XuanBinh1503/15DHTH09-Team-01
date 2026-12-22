@@ -1,0 +1,16 @@
+﻿cau_hinh,thuat_toan,ARI_trung_binh,ARI_do_lech,khop_toi_uu_trung_binh,khop_toi_uu_do_lech,silhouette_k3
+A. 40 chiều đã chuẩn hóa (cấu hình chính),K-Means (trung bình 10 lần),0.25166230458361144,7.329170859763277e-05,0.51302,0.000660000000000032,0.1081438517276779
+A. 40 chiều đã chuẩn hóa (cấu hình chính),Phân cấp ward (xác định),0.2948963998189153,0.0,0.6362,0.0,0.08135150884613254
+A. 40 chiều đã chuẩn hóa (cấu hình chính),Phân cấp average (xác định),8.080384939925893e-06,0.0,0.3386,0.0,0.10163082170157217
+A. 40 chiều đã chuẩn hóa (cấu hình chính),Phân cấp complete (xác định),0.2514646964290919,0.0,0.5072,0.0,0.08813150476750609
+A. 40 chiều đã chuẩn hóa (cấu hình chính),Phân cấp single (xác định),-1.1912825179670303e-05,0.0,0.338,0.0,0.0661310562965698
+B. 21 chiều sóng x1..x21 (đối chiếu chẩn đoán),K-Means (trung bình 10 lần),0.2517069805082416,3.91351546892433e-05,0.51228,0.00029933259094188237,0.21573239152440588
+B. 21 chiều sóng x1..x21 (đối chiếu chẩn đoán),Phân cấp ward (xác định),0.27345406447275233,0.0,0.5162,0.0,0.17273302366908452
+B. 21 chiều sóng x1..x21 (đối chiếu chẩn đoán),Phân cấp average (xác định),0.29336703757974586,0.0,0.6106,0.0,0.1947359781450685
+B. 21 chiều sóng x1..x21 (đối chiếu chẩn đoán),Phân cấp complete (xác định),0.20211383468881927,0.0,0.4814,0.0,0.15651719075546822
+B. 21 chiều sóng x1..x21 (đối chiếu chẩn đoán),Phân cấp single (xác định),6.09542237025e-06,0.0,0.3388,0.0,0.019117658334077525
+C. PCA 3 thành phần (SVD) từ 40 chiều,K-Means (trung bình 10 lần),0.2516482235410672,5.020502774253459e-05,0.5141,0.00044045431091088906,0.4309343248566143
+C. PCA 3 thành phần (SVD) từ 40 chiều,Phân cấp ward (xác định),0.27764605722522523,0.0,0.5844,0.0,0.37524780867888513
+C. PCA 3 thành phần (SVD) từ 40 chiều,Phân cấp average (xác định),0.3046174828913134,0.0,0.6252,0.0,0.37068729979901166
+C. PCA 3 thành phần (SVD) từ 40 chiều,Phân cấp complete (xác định),0.14713617344623525,0.0,0.4822,0.0,0.32198202222122346
+C. PCA 3 thành phần (SVD) từ 40 chiều,Phân cấp single (xác định),9.185046193414895e-06,0.0,0.3388,0.0,0.1262095181109786

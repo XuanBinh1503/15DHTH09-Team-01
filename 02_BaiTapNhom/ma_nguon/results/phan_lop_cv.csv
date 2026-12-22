@@ -1,0 +1,4 @@
+﻿Model,Accuracy,Macro-F1,Precision,Recall,Avg Fit Time (s),Std Fit Time (s)
+Logistic Regression (Tuyến tính),0.8648 ± 0.0088,0.8648 ± 0.0088,0.8654 ± 0.0092,0.8650 ± 0.0088,0.0552,0.0162
+Random Forest (Cây/Tập hợp),0.8486 ± 0.0157,0.8481 ± 0.0157,0.8498 ± 0.0153,0.8492 ± 0.0158,1.0726,0.0825
+k-NN (Khoảng cách),0.8088 ± 0.0127,0.8087 ± 0.0127,0.8096 ± 0.0126,0.8091 ± 0.0128,0.0061,0.0031

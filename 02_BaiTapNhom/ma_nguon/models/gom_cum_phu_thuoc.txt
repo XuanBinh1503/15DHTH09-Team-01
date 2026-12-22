@@ -1,0 +1,20 @@
+# Thư viện phụ thuộc của nhánh GOM CỤM (gửi TV1 để gộp vào requirements.txt chung)
+#
+# 1) models/gom_cum.py  (thuật toán lõi, Quy tắc 1: NumPy thuần)
+numpy>=1.23.0
+#
+# 2) experiments/chay_gom_cum.py  (thí nghiệm, đọc dữ liệu và vẽ hình)
+#    - numpy, pandas, matplotlib
+#    - scikit-learn: CHỈ được gọi gián tiếp qua data/nap.py (fetch_openml), KHÔNG dùng cho thuật toán gom cụm
+pandas>=1.5.0
+matplotlib>=3.7.0
+scikit-learn>=1.2.0
+#
+# 3) tests/test_gom_cum.py  (Quy tắc 2: thư viện ngoài chỉ dùng trong tests/)
+#    - scikit-learn (kèm scipy là gói phụ thuộc của scikit-learn)
+#    - pytest: TÙY CHỌN, vì tệp kiểm thử chạy được trực tiếp bằng `python tests/test_gom_cum.py`
+#
+# KẾT LUẬN: so với requirements.txt hiện tại (numpy, pandas, scikit-learn, matplotlib, seaborn, openpyxl,
+# python-docx) nhánh gom cụm KHÔNG cần thêm gói nào.
+#
+# Môi trường đã dùng để chạy và kiểm thử: Python 3.12.3; numpy 2.5.4; pandas 3.0.6; scikit-learn 1.9.1; matplotlib 3.11.2; scipy 1.18.1.
