@@ -1,0 +1,34 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C 환경 / Thư viện ảo (Virtual Environments)
+.venv/
+venv/
+ENV/
+env/
+
+# Dữ liệu thô và file nhị phân lớn (Quy định học phần: Không đưa data/raw lên Git)
+data/raw/
+*.npz
+!app/data/model.npz
+*.tar.gz
+*.zip
+*.rar
+
+# Tệp tin rác hệ điều hành
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# Cấu hình IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Nhật ký và file tạm
+*.log
+scratch/

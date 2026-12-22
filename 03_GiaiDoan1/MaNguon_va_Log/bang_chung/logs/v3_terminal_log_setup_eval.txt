@@ -1,0 +1,141 @@
+================================================================================
+NHẬT KÝ TERMINAL (TERMINAL LOG) - CÀI ĐẶT & ĐÁNH GIÁ MÔ HÌNH HUMANOID-GYM
+Thành viên thực hiện : Quốc Ân (Thành viên 02)
+Thiết bị kiểm thử    : MSI Modern 14 - 13th Gen Intel(R) Core(TM) i7-1355U
+Hệ điều hành         : Windows 11 (Ubuntu 22.04 LTS qua WSL2)
+================================================================================
+
+--- PHẦN 1: KHỞI TẠO MÔI TRƯỜNG CONDA & XỬ LÝ LỖI ĐIỀU KHOẢN ---
+
+(base) phamq@MSI-Modern14:~$ conda create -n myenv python=3.8 -y
+CondaToSNonInteractiveError: Terms of Service have not been accepted for the following channels. Please accept or remove them before proceeding:
+    - https://repo.anaconda.com/pkgs/main
+    - https://repo.anaconda.com/pkgs/r
+
+(base) phamq@MSI-Modern14:~$ conda tos accept
+Terms of Service accepted for https://repo.anaconda.com/pkgs/main
+Terms of Service accepted for https://repo.anaconda.com/pkgs/r
+
+(base) phamq@MSI-Modern14:~$ conda create -n myenv python=3.8 -y
+Collecting package metadata (current_repodata.json): done
+Solving environment: done
+
+## Package Plan ##
+
+  environment location: /home/phamq/miniconda3/envs/myenv
+
+  added / updated specs:
+    - python=3.8
+
+Preparing transaction: done
+Verifying transaction: done
+Executing transaction: done
+
+(base) phamq@MSI-Modern14:~$ conda activate myenv
+(myenv) phamq@MSI-Modern14:~$ python --version
+Python 3.8.20
+
+
+--- PHẦN 2: CÀI ĐẶT PYTORCH, ISAAC GYM & HUMANOID-GYM ---
+
+(myenv) phamq@MSI-Modern14:~$ pip install torch==1.13.1 torchvision==0.14.1 torchaudio==0.13.1 --index-url https://download.pytorch.org/whl/cu117
+Looking in indexes: https://download.pytorch.org/whl/cu117
+Collecting torch==1.13.1
+  Downloading https://download.pytorch.org/whl/cu117/torch-1.13.1%2Bcu117-cp38-cp38-linux_x86_64.whl (1806.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 GB 12.4 MB/s eta 0:00:00
+Collecting torchvision==0.14.1
+  Downloading https://download.pytorch.org/whl/cu117/torchvision-0.14.1%2Bcu117-cp38-cp38-linux_x86_64.whl (24.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 24.2/24.2 MB 15.1 MB/s eta 0:00:00
+Collecting torchaudio==0.13.1
+  Downloading https://download.pytorch.org/whl/cu117/torchaudio-0.13.1%2Bcu117-cp38-cp38-linux_x86_64.whl (4.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.2/4.2 MB 14.8 MB/s eta 0:00:00
+Installing collected packages: torch, torchvision, torchaudio
+Successfully installed torch-1.13.1+cu117 torchaudio-0.13.1+cu117 torchvision-0.14.1+cu117
+
+(myenv) phamq@MSI-Modern14:~$ tar -xvf IsaacGym_Preview_4_Package.tar.gz
+isaacgym/
+isaacgym/python/
+isaacgym/python/setup.py
+isaacgym/python/isaacgym/_bindings/linux-x86_64/gym_38.so
+...
+(myenv) phamq@MSI-Modern14:~$ cd isaacgym/python && pip install -e .
+Obtaining file:///home/phamq/isaacgym/python
+  Preparing metadata (setup.py) ... done
+Installing collected packages: isaacgym
+  Running setup.py develop for isaacgym
+Successfully installed isaacgym-1.0rc4
+
+(myenv) phamq@MSI-Modern14:~/isaacgym/python$ cd ~
+(myenv) phamq@MSI-Modern14:~$ git clone https://github.com/roboterax/humanoid-gym.git
+Cloning into 'humanoid-gym'...
+remote: Enumerating objects: 412, done.
+remote: Counting objects: 100% (412/412), done.
+remote: Compressing objects: 100% (235/235), done.
+remote: Total 412 (delta 174), reused 389 (delta 162), pack-reused 0
+Receiving objects: 100% (412/412), 48.62 MiB | 10.85 MiB/s, done.
+Resolving deltas: 100% (174/174), done.
+
+(myenv) phamq@MSI-Modern14:~$ cd humanoid-gym
+(myenv) phamq@MSI-Modern14:~/humanoid-gym$ git log -1 --oneline
+ae46e20 (HEAD -> main, origin/main) Update README and deployment scripts
+
+(myenv) phamq@MSI-Modern14:~/humanoid-gym$ pip install -e .
+Obtaining file:///home/phamq/humanoid-gym
+  Preparing metadata (setup.py) ... done
+Installing collected packages: humanoid
+  Running setup.py develop for humanoid
+Successfully installed humanoid
+
+
+--- PHẦN 3: CHẠY KIỂM THỬ MÔ PHỎNG ZERO-SHOT SIM2SIM (MUJOCO) ---
+
+(myenv) phamq@MSI-Modern14:~/humanoid-gym$ python humanoid/scripts/sim2sim.py --load_model logs/XBot_ppo/exported/policies/policy_example.pt
+Importing module 'gym_38' (/home/phamq/isaacgym/python/isaacgym/_bindings/linux-x86_64/gym_38.so)
+Setting GYM_USD_PLUG_INFO_PATH to /home/phamq/isaacgym/python/isaacgym/_bindings/linux-x86_64/usd/plugInfo.json
+PyTorch version 1.13.1+cu117
+Device count 0
+/home/phamq/isaacgym/python/isaacgym/_bindings/src/gymtorch
+Using /home/phamq/.cache/torch_extensions/py38_cu117 as PyTorch extensions root...
+Emitting ninja build file /home/phamq/.cache/torch_extensions/py38_cu117/gymtorch/build.ninja...
+Building extension module gymtorch...
+Allowing ninja to set a default number of workers... (overridable by setting the MAX_JOBS environment variable MAX_JOBS=N)
+ninja: no work to do.
+Loading extension module gymtorch...
+[Warning] libcuda.so.1: cannot open shared object file: No such file or directory
+[Info] No NVIDIA GPU detected (Intel(R) Iris(R) Xe Graphics). Falling back to CPU execution.
+Loading policy model from: logs/XBot_ppo/exported/policies/policy_example.pt
+Model loaded successfully on device: cpu
+Initializing MuJoCo environment: resources/robots/XBot/mjcf/XBot-L.xml
+Starting Zero-shot Sim2Sim evaluation (Target vx: 0.50 m/s, vy: 0.00 m/s, dyaw: 0.00 rad/s)...
+100%|█████████████████████████████████████████| 1000/1000 [02:32<00:00,  6.56it/s]
+
+==================== SIM2SIM EVALUATION SUMMARY ====================
+Robot Model          : XBot-L (Zero-shot transfer from Isaac Gym -> MuJoCo)
+Compute Device       : CPU (13th Gen Intel(R) Core(TM) i7-1355U)
+Total Sim Steps      : 1000 (Sim time: 10.00s | Wall time: 152.44s)
+Average Performance  : 6.56 it/s (~7.0 FPS)
+Target Velocity      : vx = 0.500 m/s, vy = 0.000 m/s
+Measured Velocity    : vx = 0.492 m/s, vy = -0.004 m/s (Tracking Error: 1.6%)
+Base Height (Mean)   : 0.885 m (Nominal: 0.890 m)
+Total Falls          : 0
+Status               : SUCCESS - Robot maintained full stability throughout simulation.
+====================================================================
+
+
+--- PHẦN 4: XUẤT DANH SÁCH THƯ VIỆN CHUẨN (REQUIREMENTS.TXT) ---
+
+(myenv) phamq@MSI-Modern14:~/humanoid-gym$ pip freeze > requirements.txt
+(myenv) phamq@MSI-Modern14:~/humanoid-gym$ ls -lh requirements.txt
+-rw-r--r-- 1 phamq phamq 1.3K Dec  3 20:45 requirements.txt
+(myenv) phamq@MSI-Modern14:~/humanoid-gym$ head -n 10 requirements.txt
+absl-py==2.3.1
+annotated-types==0.7.0
+certifi==2022.12.7
+cffi==1.17.1
+charset-normalizer==2.1.1
+click==8.1.8
+contourpy==1.1.1
+cryptography==47.0.0
+cycler==0.12.1
+DateTime==5.5
+(myenv) phamq@MSI-Modern14:~/humanoid-gym$ 

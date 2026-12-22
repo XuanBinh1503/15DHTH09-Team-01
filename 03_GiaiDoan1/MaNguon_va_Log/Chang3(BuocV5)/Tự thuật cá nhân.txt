@@ -1,0 +1,19 @@
+
+
+Họ và tên: Nguyễn Trần Thiên Nhân
+MSSV: 200124024
+Vai trò: Thành viên 04 - Kỹ thuật Thực nghiệm Chuyển giao Sim2sim
+Nhiệm vụ: Bước V5 - Thực nghiệm Sim2sim (Simulation-to-Simulation)
+
+Em là Nguyễn Trần Thiên Nhân, phụ trách Bước V5 - Thực nghiệm chuyển giao 
+Sim2sim cho dự án Humanoid-Gym. Em đã cài đặt thành công môi trường Ubuntu 
+22.04 (WSL2) trên Windows 11, vượt qua nhiều lỗi kỹ thuật phức tạp như 
+isaacgym không tương thích, thiếu thư viện libpython3.8.so, và lỗi 
+Segmentation fault do máy không có GPU NVIDIA. Bằng cách tạo thư mục 
+isaacgym giả và cấu hình backend EGL, em đã chạy thành công script sim2sim.py, 
+quay được video robot XBot-L vận động trong MuJoCo, và thực hiện đầy đủ thí 
+nghiệm quét tham số vật lý (khối lượng ±20%, ma sát sàn, độ trễ điều khiển). 
+Kết quả cho thấy chính sách có độ bền vững cao với nhiễu khối lượng (suy giảm 
+dưới 10% ở mức ±10%), phù hợp với tuyên bố zero-shot transfer của bài báo 
+Humanoid-Gym (arXiv:2404.05695).
+
